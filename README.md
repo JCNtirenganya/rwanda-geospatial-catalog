@@ -11,8 +11,6 @@ A self-hosted catalog for Rwanda's government geospatial datasets, built on the 
 
 The `docs/` folder is a demo that runs entirely in the browser. Accounts and records are simulated and stay in your browser. Feature services are read live, so a layer draws only when its server allows requests from the demo page. GitHub Pages is enabled from branch `main`, folder `/docs`, so the demo is served at <https://jcntirenganya.github.io/rwanda-geospatial-catalog/>.
 
-Demo accounts: `admin@demo.rw` (administrator) and `rwb@demo.rw` (contributor), password `demo-pass-1234`.
-
 ## Run the real app
 
     python3 server.py create-admin           # once: first administrator

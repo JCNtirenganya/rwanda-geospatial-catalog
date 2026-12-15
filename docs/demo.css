@@ -1,7 +1,0 @@
-#demo{background:#FAD201;color:#16291f;padding:8px max(16px,env(safe-area-inset-left,0px));font-size:.88rem;line-height:1.4;display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center}
-#demo p{margin:0;flex:1 1 420px;min-width:0}
-#demo code{background:#ffffff88;border-radius:6px;padding:1px 6px;font-size:.82rem;user-select:all}
-#demo .chips{display:flex;gap:6px;flex-wrap:wrap}
-#demo button{font:700 .8rem Figtree,sans-serif;color:#16291f;background:#ffffff99;border:1.5px solid #16291f;border-radius:99px;padding:2px 11px;cursor:pointer}
-#demo button:hover{background:#fff}
-#demo .x{border:0;background:none;font-size:1.3rem;line-height:1;padding:0 6px}
