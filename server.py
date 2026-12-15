@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""National Geospatial Metadata Catalog: self-hosted server. Python 3.9+, no extra packages."""
+"""Rwanda Geospatial Catalog: self-hosted server. Python 3.9+, no extra packages."""
 import argparse, base64, getpass, hashlib, hmac, http.client, ipaddress, json, mimetypes, os, re, secrets
 import socket, sqlite3, ssl, sys, threading, time, urllib.parse, uuid
 from datetime import date, datetime, timezone
@@ -9,10 +9,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 STATIC = ROOT / "static"
-DB = Path(os.environ.get("NGMC_DB", ROOT / "ngmc.db"))
-SECURE_COOKIE = os.environ.get("NGMC_SECURE_COOKIE") == "1"
+DB = Path(os.environ.get("RWANDA_CATALOG_DB", ROOT / "rwanda_geospatial_catalog.db"))
+SECURE_COOKIE = os.environ.get("RWANDA_CATALOG_SECURE_COOKIE") == "1"
 # Hosts that may resolve to private addresses (for example an internal ArcGIS server).
-ALLOW_HOSTS = {h.strip().lower() for h in os.environ.get("NGMC_ALLOW_HOSTS", "geodata.rw").split(",") if h.strip()}
+ALLOW_HOSTS = {h.strip().lower() for h in os.environ.get("RWANDA_CATALOG_ALLOW_HOSTS", "geodata.rw").split(",") if h.strip()}
 BASE = "https://geodata.rw/server/rest/services/basemap/"
 SESSION_SECONDS = 8 * 3600
 MAX_BYTES = 40 * 1024 * 1024
@@ -214,7 +214,7 @@ def safe_address(host, port):
         for i in infos:
             ip = ipaddress.ip_address(i[4][0].split("%")[0])
             if not ip.is_global or ip.is_multicast:
-                raise Err(400, f"{host} is on a private network. Ask the administrator to add it to NGMC_ALLOW_HOSTS.")
+                raise Err(400, f"{host} is on a private network. Ask the administrator to add it to RWANDA_CATALOG_ALLOW_HOSTS.")
     return infos[0][4][0]
 
 
@@ -238,7 +238,7 @@ def fetch_json(u, hops=0):
         path = urllib.parse.quote(p.path or "/", safe="/%:@!$&'()*+,;=-._~")
         if p.query:
             path += "?" + urllib.parse.quote(p.query, safe="=&%:/,+*()'!;@?$-._~")
-        conn.request("GET", path, headers={"User-Agent": "NGMC-Catalog/2.0", "Accept": "application/json"})
+        conn.request("GET", path, headers={"User-Agent": "RwandaGeospatialCatalog/2.0", "Accept": "application/json"})
         r = conn.getresponse()
         if r.status in (301, 302, 303, 307, 308) and hops < 3:
             return fetch_json(urllib.parse.urljoin(u, r.headers.get("Location", "")), hops + 1)
@@ -381,7 +381,7 @@ CSP = ("default-src 'self'; img-src 'self' data: blob: https://server.arcgisonli
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "NGMC"
+    server_version = "Rwanda Geospatial Catalog"
     sys_version = ""
 
     def log_message(self, fmt, *args):
@@ -400,15 +400,15 @@ class Handler(BaseHTTPRequestHandler):
 
     def session(self, c):
         ck = SimpleCookie(self.headers.get("Cookie", ""))
-        if "ngmc" not in ck:
+        if "rwanda_catalog" not in ck:
             return None, None
         row = c.execute("SELECT u.*, s.csrf, s.token FROM sessions s JOIN users u ON u.id=s.user_id "
                         "WHERE s.token=? AND s.expires>? AND u.status='active'",
-                        (hashlib.sha256(ck["ngmc"].value.encode()).hexdigest(), time.time())).fetchone()
+                        (hashlib.sha256(ck["rwanda_catalog"].value.encode()).hexdigest(), time.time())).fetchone()
         return (dict(row), row["csrf"]) if row else (None, None)
 
     def cookie(self, value, age):
-        return ("Set-Cookie", f"ngmc={value}; Path=/; HttpOnly; SameSite=Lax; Max-Age={age}"
+        return ("Set-Cookie", f"rwanda_catalog={value}; Path=/; HttpOnly; SameSite=Lax; Max-Age={age}"
                 + ("; Secure" if SECURE_COOKIE else ""))
 
     def body(self):
@@ -596,7 +596,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="NGMC catalog server")
+    ap = argparse.ArgumentParser(description="Rwanda Geospatial Catalog server")
     ap.add_argument("command", nargs="?", default="run", choices=["run", "create-admin"])
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8000)
@@ -605,7 +605,7 @@ def main():
     if a.command == "create-admin":
         email, name = input("Email: "), input("Full name: ")
         inst = input(f"Institution ({', '.join(INSTITUTIONS)} or Other): ")
-        pw = os.environ.get("NGMC_ADMIN_PASSWORD") or getpass.getpass("Password (10+ characters): ")
+        pw = os.environ.get("RWANDA_CATALOG_ADMIN_PASSWORD") or getpass.getpass("Password (10+ characters): ")
         try:
             with db() as c:
                 create_user(c, email, name, inst, pw, "admin", "active")

@@ -94,7 +94,7 @@ def fetch(rec):
     q = urllib.parse.urlencode({"where": "1=1", "outFields": "*", "outSR": 4326,
                                 "f": "geojson", "resultRecordCount": LIMIT})
     url = f"{BASE}{rec['s']}/FeatureServer/{rec['l']}/query?{q}"
-    req = urllib.request.Request(url, headers={"User-Agent": "ngmc-thumb-builder/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "rwanda-geospatial-catalog-thumb-builder/1.0"})
     with urllib.request.urlopen(req, timeout=30) as r:
         data = json.load(r)
     if data.get("error") or not isinstance(data.get("features"), list):

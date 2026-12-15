@@ -1,6 +1,6 @@
 // Demo backend. Accounts and records are simulated in this browser. Feature services are read for real, straight from the browser.
 (function(){
-const KEY="ngmc-demo-v1",PW="demo-pass-1234",BASE="https://geodata.rw/server/rest/services/basemap/";
+const KEY="rwanda-geospatial-catalog-demo-v1",PW="demo-pass-1234",BASE="https://geodata.rw/server/rest/services/basemap/";
 const INST=ALL,CRSL=CRS.filter(Boolean),THEMES=Object.keys(TH).filter(k=>k!=="X"),ACC=["Open","Restricted","Internal"];
 const REQ={abs:"Abstract",pur:"Purpose",kw:"Keywords",cust:"Custodian institution",off:"Contact information",ext:"Geographic extent",crs:"Stored CRS",lang:"Dataset language",dt:"Date of last revision",upd:"Update cycle",lin:"Lineage",acc:"Usage constraints"};
 const METAK=["abs","pur","kw","cust","off","crs","tf","ext","lang","dt","upd","q1","q2","q3","q4","q5","acc","pa","lim","lin","qr","dps","ogc","scrs","fc","gt"];
@@ -17,8 +17,8 @@ const seed=()=>({v:1,nid:1,next:1000,users:[
 try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!DB||DB.v!==1)DB=seed();
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
-window.resetDemo=()=>{DB=seed();persist();try{sessionStorage.removeItem("ngmc-demo-user")}catch(e){}location.hash="home";location.reload()};
-let sess=null;try{const s=sessionStorage.getItem("ngmc-demo-user");if(s)sess=DB.users.find(u=>u.id===+s&&u.status==="active")||null}catch(e){}
+window.resetDemo=()=>{DB=seed();persist();try{sessionStorage.removeItem("rwanda-geospatial-catalog-demo-user")}catch(e){}location.hash="home";location.reload()};
+let sess=null;try{const s=sessionStorage.getItem("rwanda-geospatial-catalog-demo-user");if(s)sess=DB.users.find(u=>u.id===+s&&u.status==="active")||null}catch(e){}
 const csrf="demo-token";
 const pub=u=>u&&{id:u.id,name:u.name,email:u.email,institution:u.institution,role:u.role};
 const canEdit=(u,d)=>!!u&&(u.role==="admin"||d.owner===u.id||u.institution===(d.meta.cust||d.pc));
@@ -121,8 +121,8 @@ async function route(method,p,body){
     const x=DB.users.find(v=>v.email===String(body.email||"").trim().toLowerCase());
     if(!x||x.pw!==String(body.password||""))throw new Err(401,"That email and password do not match.");
     if(x.status!=="active")throw new Err(403,x.status==="pending"?"Your account is waiting for an administrator to approve it.":"This account is disabled.");
-    sess=x;try{sessionStorage.setItem("ngmc-demo-user",x.id)}catch(e){}return{user:pub(x),csrf};}
-  if(method==="POST"&&p[0]==="logout"){sess=null;try{sessionStorage.removeItem("ngmc-demo-user")}catch(e){}return{ok:true}}
+    sess=x;try{sessionStorage.setItem("rwanda-geospatial-catalog-demo-user",x.id)}catch(e){}return{user:pub(x),csrf};}
+  if(method==="POST"&&p[0]==="logout"){sess=null;try{sessionStorage.removeItem("rwanda-geospatial-catalog-demo-user")}catch(e){}return{ok:true}}
   if(method==="GET"&&p[0]==="datasets"&&p.length===1)return DB.datasets.slice().sort((a,b)=>a.n-b.n).map(d=>out(d,u));
   if(method==="GET"&&p[0]==="activity")return DB.activity.slice(0,8);
   if(method==="POST"&&p[0]==="inspect"){need();return await inspect(String(body.url||"").trim())}

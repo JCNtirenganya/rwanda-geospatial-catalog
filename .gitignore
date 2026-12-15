@@ -1,5 +1,5 @@
-ngmc.db
-ngmc.db-journal
+rwanda_geospatial_catalog.db
+rwanda_geospatial_catalog.db-journal
 __pycache__/
 *.pyc
 .env

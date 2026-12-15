@@ -17,7 +17,6 @@ def sub(a, b):
     assert a in html, a
     html = html.replace(a, b, 1)
 sub('<script src="app.js"></script>', '<script src="seed-data.js"></script>\n<script src="demo-api.js"></script>\n<script src="app.js"></script>\n<script src="demo-banner.js"></script>')
-sub("<title>National Geospatial Metadata Catalog</title>", "<title>National Geospatial Metadata Catalog (demo)</title>")
 (docs / "index.html").write_text(html)
 (docs / ".nojekyll").write_text("")
 print("Built", docs)

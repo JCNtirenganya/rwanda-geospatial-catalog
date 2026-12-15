@@ -249,7 +249,7 @@ function formPage(id){
   if(!ME){sessionStorage.setItem("after",location.hash);view.innerHTML='<div class="wrap empty"><h1>Sign in to register data</h1><p>Only signed-in users can add or change records, so every entry has an accountable owner.</p><p><a class="btn" href="#/signin">Sign in or request an account</a></p></div>';return}
   const old=id?byId(id):null;
   if(id&&(!old||!old.canEdit)){view.innerHTML='<div class="wrap empty"><h1>You cannot edit this record</h1><p>You can edit records you registered or that your institution looks after.</p></div>';return}
-  const DKEY="ngmc-draft-"+ME.id;
+  const DKEY="rwanda-geospatial-catalog-draft-"+ME.id;
   let d={t:"",h:"",g:"",url:"",meta:{lang:"English"}},preview=null,step=0,errs={},layer=null;
   if(old)d={t:old.t,h:old.h,g:old.g,url:old.url,meta:{...old.meta}};
   else{try{const s=JSON.parse(localStorage.getItem(DKEY));if(s&&s.meta)d=s}catch(e){}
@@ -374,7 +374,7 @@ function overviewPage(){
   $("#csv").onclick=()=>{const h="no,title,record_id,ngds_theme,geometry,custodian,custodian_confirmed,priority,stored_crs,service_crs,date,quality,usage,ngds_checks_passed,endpoint,completeness_pct";
     // Leading =, +, - or @ would run as a formula in a spreadsheet, so prefix those.
     const q=s=>{s=String(s??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
-    download("ngmc_register.csv",[h,...DATA.map(r=>{const e=rec(r);return [r.n,r.t,r.i,r.h==="X"?"":TN(r.h),GEOMS[r.g],cust(r),e.cc?"yes":"no",r.p||"",e.crs,e.scrs,e.dt,e.q,e.acc,okn(r),r.url,pct(r)].map(q).join(",")})].join("\n"),"text/csv")};
+    download("rwanda_geospatial_catalog_register.csv",[h,...DATA.map(r=>{const e=rec(r);return [r.n,r.t,r.i,r.h==="X"?"":TN(r.h),GEOMS[r.g],cust(r),e.cc?"yes":"no",r.p||"",e.crs,e.scrs,e.dt,e.q,e.acc,okn(r),r.url,pct(r)].map(q).join(",")})].join("\n"),"text/csv")};
 }
 
 addEventListener("hashchange",route);

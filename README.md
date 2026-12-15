@@ -1,4 +1,4 @@
-# Rwanda geospatial catalog (NGMC)
+# Rwanda Geospatial Catalog
 
 A self-hosted catalog for Rwanda's government geospatial datasets, built on the National Geospatial Data Standard (NGDS) Edition 1. It needs only Python 3.9 or newer.
 
@@ -16,7 +16,7 @@ The `docs/` folder is a demo that runs entirely in the browser. Accounts and rec
     python3 server.py create-admin           # once: first administrator
     python3 server.py --host 0.0.0.0 --port 8000
 
-Open http://localhost:8000. The 45 layers load into `ngmc.db` on first start. Back that file up.
+Open http://localhost:8000. The 45 layers load into `rwanda_geospatial_catalog.db` on first start. Back that file up.
 
 To try it without installing anything, open this repo in a GitHub Codespace, run the two commands above, and open the forwarded port.
 
@@ -24,7 +24,7 @@ To try it without installing anything, open this repo in a GitHub Codespace, run
 
 ArcGIS FeatureServer or MapServer layers (`.../FeatureServer/0`), OGC WFS addresses that include `typeNames=`, and GeoJSON addresses. The server reads them, so geodata.rw needs no CORS change. Services on private networks are refused unless listed:
 
-    NGMC_ALLOW_HOSTS=geodata.rw,gis.internal.example python3 server.py
+    RWANDA_CATALOG_ALLOW_HOSTS=geodata.rw,gis.internal.example python3 server.py
 
 ### Accounts and permissions
 
@@ -32,7 +32,7 @@ People request an account on the Sign in page and an administrator approves it. 
 
 ### Putting it online
 
-Run it behind HTTPS (nginx, Caddy or your institution's proxy) and set `NGMC_SECURE_COOKIE=1`. Sign-in is rate limited, passwords are salted PBKDF2 hashes, and every change needs a per-session token.
+Run it behind HTTPS (nginx, Caddy or your institution's proxy) and set `RWANDA_CATALOG_SECURE_COOKIE=1`. Sign-in is rate limited, passwords are salted PBKDF2 hashes, and every change needs a per-session token.
 
 ## Layout
 
