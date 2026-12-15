@@ -37,7 +37,8 @@ Run it behind HTTPS (nginx, Caddy or your institution's proxy) and set `NGMC_SEC
 ## Layout
 
 - `server.py` accounts, records, validation, the feature service reader
-- `static/` the interface. `standards.js` holds the NGDS checks and XML export. `vendor/` holds Leaflet and the fonts, so the page loads no scripts or fonts from other sites.
+- `static/` the interface. `standards.js` holds the NGDS checks and XML export. `vendor/` holds Leaflet, the fonts and the dataset thumbnails, so the page loads no scripts or fonts from other sites.
+- `tools/build_thumbs.py` refreshes `static/vendor/thumbs/` from sampled features in the geodata.rw services. Run it before `tools/build_pages.py`.
 - `demo/` and `tools/build_pages.py` build `docs/` from `static/`. After changing `static/`, run `python3 tools/build_pages.py`.
 
 Leaflet is BSD-2-Clause licensed. The fonts (Bricolage Grotesque, Figtree) are under the SIL Open Font License. Their licence files are in `static/vendor/`. This repository has no licence of its own yet, so choose one before inviting contributions.

@@ -103,7 +103,7 @@ function results(){
   $("#count").textContent=`${L.length} of ${DATA.length} datasets`;
   if(!L.length){box.innerHTML='<div class="empty"><h3>No datasets match</h3><p>Clear a filter or shorten the search text.</p></div>';return}
   if(state.mode==="cards")box.innerHTML=`<div class="grid-cards">${L.map(r=>`<article class="ds" style="--t:${col(r)}">
-    <a class="thumb" href="#/d/${r.i}" tabindex="-1" aria-hidden="true">${glyph(r)}<span>${GEOMS[r.g]}</span></a>
+    <a class="thumb" href="#/d/${r.i}" tabindex="-1" aria-hidden="true"><img src="vendor/thumbs/${esc(r.i)}.svg" alt="" loading="lazy" onerror="this.remove()">${glyph(r)}<span>${GEOMS[r.g]}</span></a>
     <div class="ds-b"><h3><a href="#/d/${r.i}">${esc(r.t)}</a></h3><p class="theme">${esc(themeName(r.h))}</p><p class="cu">${esc(custText(r))}</p></div>
     <footer>${ring(pct(r))}<span class="note">${okn(r)} of ${NC} NGDS checks</span>${r.url?`<button class="btn small" data-map="${r.i}">Show on map</button>`:""}</footer></article>`).join("")}</div>`;
   else box.innerHTML=`<div class="tbl"><table><thead><tr><th>Dataset</th><th>NGDS theme</th><th>Geometry</th><th>Custodian</th><th>Metadata</th><th>Checks passed</th></tr></thead><tbody>${L.map(r=>`<tr><td><a href="#/d/${r.i}">${esc(r.t)}</a></td><td>${esc(themeName(r.h))}</td><td>${GEOMS[r.g]}</td><td>${esc(custText(r))}</td><td>${pct(r)}%</td><td>${okn(r)} of ${NC}</td></tr>`).join("")}</tbody></table></div>`;
