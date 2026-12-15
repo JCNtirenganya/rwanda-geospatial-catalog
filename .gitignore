@@ -1,0 +1,5 @@
+ngmc.db
+ngmc.db-journal
+__pycache__/
+*.pyc
+.env

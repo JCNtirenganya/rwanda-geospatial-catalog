@@ -1,0 +1,8 @@
+{
+  "name": "NGMC catalog",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "forwardPorts": [8000],
+  "portsAttributes": { "8000": { "label": "Catalog", "onAutoForward": "openBrowser" } },
+  "remoteEnv": { "NGMC_SECURE_COOKIE": "1", "NGMC_ALLOW_HOSTS": "geodata.rw" },
+  "postCreateCommand": "echo 'Next: python3 server.py create-admin, then python3 server.py --host 0.0.0.0'"
+}
