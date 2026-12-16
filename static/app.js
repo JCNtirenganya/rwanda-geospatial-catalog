@@ -398,21 +398,14 @@ function resourcesPage(){
     </section>
 
     <section class="panel res-group">
-      <h2>Sample files</h2>
-      <p class="note">Small example files you can use to test the checker or see the expected metadata format. They are for learning and testing, not for official use.</p>
+      <h2>Templates</h2>
+      <p class="note">Use these templates as a starting point. Copy them, then replace the placeholder values with your dataset's information.</p>
       <div class="res-list">
-        ${card("resources/images/report.svg","Sample report","NGDS compliance report example",
-          `<p>An example HTML report produced by Rwanda GeoComply. It shows how findings are presented, including the clause, severity and suggested fix.</p>`,
-          btn("resources/rwanda-geocomply/NGDS_sample_report.html","Open sample report",false,false))}
-        ${card("resources/images/metadata.svg","Sample metadata","NGDS metadata sidecar example (.json)",
-          `<p>A filled metadata record in the <code>.ngds.json</code> format used by the checker. Use it as a reference for required fields such as title, abstract, custodian, extent, CRS, lineage and quality.</p>`,
-          btn("resources/rwanda-geocomply/kigali_control.kigali_control.ngds.json","Download sample metadata (.json)",false,true))}
-        ${card("resources/images/data.svg","Sample vector data","Sample GeoPackage and GeoJSON",
-          `<p>Small test datasets for trying the checker. The GeoPackage files can be opened in QGIS or ArcGIS Pro; the GeoJSON can also be used in web tools.</p>`,
-          btn("resources/rwanda-geocomply/kigali_control.gpkg","kigali_control.gpkg",false,true)+btn("resources/rwanda-geocomply/parcels_musanze.gpkg","parcels_musanze.gpkg",false,true)+btn("resources/rwanda-geocomply/health_sites.geojson","health_sites.geojson",false,true))}
+        ${card("resources/images/metadata.svg","Metadata template","NGDS metadata profile template (JSON)",
+          `<p>A ready-to-fill metadata record covering the key NGDS fields: title, abstract, purpose, theme, keywords, custodian/contact, dates, CRS/lineage, quality, constraints, and update information. Save it next to your dataset as <code>&lt;dataset&gt;.ngds.json</code> and complete it before publishing or sharing the data.</p>`,
+          btn("resources/rwanda-geocomply/ngds_metadata_template.json","Download metadata template (.json)",false,true))}
       </div>
-    </section>
-  </div>`;
+    </section>  </div>`;
 }
 
 /* ---------- overview ---------- */
