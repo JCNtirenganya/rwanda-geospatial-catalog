@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="standard.svg">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1f8a5b"/><stop offset="100%" stop-color="#0c3b2e"/></linearGradient>
+  <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity=".18"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="shadow" x="-5%" y="-5%" width="115%" height="130%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".18"/></filter>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".07"/></pattern>
+  
+</defs>
+<rect width="1200" height="720" fill="url(#bg)"/>
+<rect width="1200" height="720" fill="url(#grid)"/>
+<circle cx="980" cy="120" r="260" fill="#fff" fill-opacity=".05"/>
+<circle cx="180" cy="620" r="220" fill="#000" fill-opacity=".06"/>
+
+<g filter="url(#shadow)">
+  <rect x="170" y="110" width="420" height="520" rx="18" fill="#fff"/>
+  <rect x="170" y="110" width="420" height="90" rx="18" fill="#0c3b2e"/>
+  <rect x="170" y="170" width="420" height="30" fill="#0c3b2e"/>
+  <rect x="205" y="255" width="220" height="12" rx="6" fill="#dbe7e2"/>
+  <rect x="205" y="290" width="340" height="8" rx="4" fill="#e8eeeb"/>
+  <rect x="205" y="315" width="320" height="8" rx="4" fill="#e8eeeb"/>
+  <rect x="205" y="340" width="330" height="8" rx="4" fill="#e8eeeb"/>
+  <rect x="205" y="385" width="150" height="10" rx="5" fill="#cfe0d8"/>
+  <rect x="205" y="415" width="340" height="8" rx="4" fill="#e8eeeb"/>
+  <rect x="205" y="440" width="300" height="8" rx="4" fill="#e8eeeb"/>
+  <rect x="205" y="465" width="330" height="8" rx="4" fill="#e8eeeb"/>
+  <rect x="205" y="510" width="180" height="10" rx="5" fill="#cfe0d8"/>
+  <rect x="205" y="540" width="320" height="8" rx="4" fill="#e8eeeb"/>
+  <rect x="205" y="565" width="260" height="8" rx="4" fill="#e8eeeb"/>
+  <circle cx="510" cy="560" r="52" fill="#FAD201"/>
+  <path d="M492 560l14 14 28-30" fill="none" stroke="#0c3b2e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="205" y="155" font-family="Georgia,serif" font-size="28" fill="#FAD201" font-weight="700">NATIONAL LAND AUTHORITY</text>
+<text x="700" y="250" font-family="Georgia,serif" font-size="72" fill="#fff" font-weight="700">NGDS</text>
+<text x="700" y="320" font-family="Arial,sans-serif" font-size="38" fill="#d7efe5">National Geospatial</text>
+<text x="700" y="370" font-family="Arial,sans-serif" font-size="38" fill="#d7efe5">Data Standard</text>
+<text x="700" y="440" font-family="Arial,sans-serif" font-size="28" fill="#FAD201">Edition 1</text>
+<text x="700" y="520" font-family="Arial,sans-serif" font-size="22" fill="#d7efe5" opacity=".9">Reference for CRS, formats, metadata,</text>
+<text x="700" y="555" font-family="Arial,sans-serif" font-size="22" fill="#d7efe5" opacity=".9">quality and naming in Rwanda.</text>
+
+</svg>

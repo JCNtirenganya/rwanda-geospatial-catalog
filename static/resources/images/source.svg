@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="source.svg">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8b6b4a"/><stop offset="100%" stop-color="#4b3621"/></linearGradient>
+  <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity=".18"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="shadow" x="-5%" y="-5%" width="115%" height="130%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".18"/></filter>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".07"/></pattern>
+  
+</defs>
+<rect width="1200" height="720" fill="url(#bg)"/>
+<rect width="1200" height="720" fill="url(#grid)"/>
+<circle cx="980" cy="120" r="260" fill="#fff" fill-opacity=".05"/>
+<circle cx="180" cy="620" r="220" fill="#000" fill-opacity=".06"/>
+
+<g filter="url(#shadow)">
+  <rect x="130" y="110" width="560" height="500" rx="18" fill="#1e1b18"/>
+  <rect x="130" y="110" width="560" height="48" rx="18" fill="#2d2722"/>
+  <rect x="130" y="142" width="560" height="16" fill="#2d2722"/>
+  <text x="170" y="142" font-family="Arial,sans-serif" font-size="18" fill="#d6c7b2">rwgeocomply/checks.py</text>
+</g>
+<g font-family="Consolas, 'Courier New', monospace" font-size="22">
+  <text x="170" y="210" fill="#c084fc">def</text><text x="220" y="210" fill="#93c5fd"> check_crs</text><text x="350" y="210" fill="#f9fafb">(dataset, profile):</text>
+  <text x="200" y="250" fill="#9ca3af">"""Check CRS by parameters, not name."""</text>
+  <text x="200" y="290" fill="#f9fafb">expected = profile[</text><text x="430" y="290" fill="#86efac">"crs"</text><text x="485" y="290" fill="#f9fafb">]</text>
+  <text x="200" y="330" fill="#c084fc">if</text><text x="240" y="330" fill="#f9fafb"> matches_tm_rwanda(dataset.crs):</text>
+  <text x="230" y="370" fill="#c084fc">return</text><text x="320" y="370" fill="#f9fafb"> Pass(</text><text x="390" y="370" fill="#86efac">"CRS is TM Rwanda"</text><text x="640" y="370" fill="#f9fafb">)</text>
+  <text x="200" y="410" fill="#c084fc">return</text><text x="320" y="410" fill="#f9fafb"> Finding(</text>
+  <text x="230" y="450" fill="#f9fafb">severity=</text><text x="350" y="450" fill="#86efac">"ERROR"</text><text x="440" y="450" fill="#f9fafb">,</text>
+  <text x="230" y="490" fill="#f9fafb">clause=</text><text x="330" y="490" fill="#86efac">"3.1.2 a)"</text><text x="450" y="490" fill="#f9fafb">,</text>
+  <text x="230" y="530" fill="#f9fafb">message=</text><text x="340" y="530" fill="#86efac">"CRS is not TM Rwanda"</text>
+  <text x="200" y="570" fill="#f9fafb">)</text>
+</g>
+<g filter="url(#shadow)" transform="translate(760,180)">
+  <rect width="320" height="360" rx="18" fill="#fffaf3"/>
+  <text x="30" y="50" font-family="Arial,sans-serif" font-size="24" fill="#5b3a1a" font-weight="700">Package contents</text>
+  <text x="30" y="100" font-family="Arial,sans-serif" font-size="20" fill="#374151">📁 rwgeocomply/</text>
+  <text x="30" y="140" font-family="Arial,sans-serif" font-size="20" fill="#374151">📁 qgis_plugin/</text>
+  <text x="30" y="180" font-family="Arial,sans-serif" font-size="20" fill="#374151">📁 arcgis_toolbox/</text>
+  <text x="30" y="220" font-family="Arial,sans-serif" font-size="20" fill="#374151">📁 tests/</text>
+  <text x="30" y="260" font-family="Arial,sans-serif" font-size="20" fill="#374151">📁 demo/</text>
+  <text x="30" y="310" font-family="Arial,sans-serif" font-size="18" fill="#92400e">Shared rule engine + tools</text>
+</g>
+
+</svg>

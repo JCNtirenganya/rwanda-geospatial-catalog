@@ -358,10 +358,12 @@ async function adminPage(){
 
 /* ---------- resources ---------- */
 function resourcesPage(){
-  const card=(icon,eyebrow,title,body,actions)=>`<article class="res-card">
-    <div class="res-icon"><img src="${icon}" alt="" loading="lazy"></div>
-    <div class="res-main"><p class="eyebrow">${eyebrow}</p><h3>${title}</h3>${body}</div>
-    <div class="res-actions">${actions}</div>
+  const card=(image,eyebrow,title,body,actions)=>`<article class="res-card">
+    <div class="res-media"><img src="${image}" alt="${title}" loading="lazy"></div>
+    <div class="res-body">
+      <div class="res-main"><p class="eyebrow">${eyebrow}</p><h3>${title}</h3>${body}</div>
+      <div class="res-actions">${actions}</div>
+    </div>
   </article>`;
   const btn=(href,label,primary,download)=>`<a class="btn ${primary?"":"line"}" href="${href}" ${download?'download':'target="_blank" rel="noopener"'}>${label}</a>`;
   view.innerHTML=`<div class="wrap resources">
@@ -369,7 +371,7 @@ function resourcesPage(){
 
     <section class="panel res-group">
       <h2>National standard</h2>
-      ${card("resources/icons/standard.svg","Official document","National Geospatial Data Standard (NGDS), Edition 1",
+      ${card("resources/images/standard.svg","Official document","National Geospatial Data Standard (NGDS), Edition 1",
         `<p>The reference standard published by the National Land Authority (NLA). It defines Rwanda's geodetic framework (TM Rwanda / ITRF2005, EGM2008 heights), required exchange formats (GeoPackage for vector, GeoJSON for web/API, GeoTIFF for raster), data quality rules, metadata requirements, and naming conventions. Use this document when you need the authoritative clause or a definitive requirement.</p><p class="note">Source: NLA / lands.rw. Opens the official PDF.</p>`,
         btn("https://www.lands.rw/fileadmin/user_upload/LANDS/Publications/Regulations/Guidelines/National_Geospatial_Data_Standard_Edition_1_Final__To_be_published_.pdf","Open standard (PDF)",true,false))}
     </section>
@@ -378,16 +380,16 @@ function resourcesPage(){
       <h2>Compliance checker (Rwanda GeoComply)</h2>
       <p class="note">Rwanda GeoComply checks a dataset against key NGDS requirements: TM Rwanda CRS (by parameters), location inside Rwanda, exchange format, naming/IDs, geometry validity, vertical reference, imagery resolution, and mandatory metadata. It produces an HTML/JSON report and can create an NGDS metadata sidecar plus ISO 19139 XML. The same rule engine is used by the QGIS plugin, ArcGIS Pro toolbox and command line.</p>
       <div class="res-list">
-        ${card("resources/icons/qgis.svg","QGIS 3.16+","QGIS plugin",
+        ${card("resources/images/qgis.svg","QGIS 3.16+","QGIS plugin",
           `<p>Install in QGIS to check the active layer or a folder of layers. Includes a metadata editor that fills CRS/extent automatically and saves <code>.ngds.json</code> and ISO 19139 XML next to your data. Install via <em>Plugins &gt; Manage and Install Plugins &gt; Install from ZIP</em>.</p>`,
           btn("resources/rwanda-geocomply/rwanda_geocomply_0.1.0_qgis.zip","Download QGIS plugin (.zip)",false,true))}
-        ${card("resources/icons/arcgis.svg","ArcGIS Pro 2.9 / 3.x","ArcGIS Pro toolbox",
+        ${card("resources/images/arcgis.svg","ArcGIS Pro 2.9 / 3.x","ArcGIS Pro toolbox",
           `<p>Python toolbox for ArcGIS Pro. Unzip it, then in the Catalog pane choose <em>Toolboxes &gt; Add Toolbox</em> and select <code>RwandaGeoComply.pyt</code>. Run <em>Check NGDS Compliance</em> on a folder, geodatabase or GeoTIFF, or use <em>Create / Edit NGDS Metadata</em> to produce the metadata sidecar and ISO 19139 XML.</p>`,
           btn("resources/rwanda-geocomply/RwandaGeoComply_ArcGISPro_0.1.0.zip","Download ArcGIS Pro toolbox (.zip)",false,true))}
-        ${card("resources/icons/cli.svg","Python 3.7+ (no GIS required)","Command-line checker",
+        ${card("resources/images/cli.svg","Python 3.7+ (no GIS required)","Command-line checker",
           `<p>Run compliance checks in any Python 3.7+ environment, including automated QA pipelines. Example: <code>python -m rwgeocomply check data/ --purpose official --html report.html --json report.json</code>. Also supports <code>init</code> (create metadata sidecar), <code>export</code> (ISO 19139 XML) and <code>crs</code> (check a CRS definition).</p>`,
           btn("resources/rwanda-geocomply/rwanda_geocomply_0.1.0_cli.zip","Download CLI package (.zip)",false,true))}
-        ${card("resources/icons/source.svg","Developers / reviewers","Source code",
+        ${card("resources/images/source.svg","Developers / reviewers","Source code",
           `<p>Full source for the shared <code>rwgeocomply</code> rule engine, QGIS plugin, ArcGIS toolbox, tests and demo data. Useful for reviewing rules, adapting the profile, or packaging internally. The rules are defined in <code>rwgeocomply/profiles/ngds_ed1.json</code>.</p>`,
           btn("resources/rwanda-geocomply/rwanda_geocomply_0.1.0_source.zip","Download source (.zip)",false,true))}
       </div>
@@ -397,13 +399,13 @@ function resourcesPage(){
       <h2>Sample files</h2>
       <p class="note">Small example files you can use to test the checker or see the expected metadata format. They are for learning and testing, not for official use.</p>
       <div class="res-list">
-        ${card("resources/icons/report.svg","Sample report","NGDS compliance report example",
+        ${card("resources/images/report.svg","Sample report","NGDS compliance report example",
           `<p>An example HTML report produced by Rwanda GeoComply. It shows how findings are presented, including the clause, severity and suggested fix.</p>`,
           btn("resources/rwanda-geocomply/NGDS_sample_report.html","Open sample report",false,false))}
-        ${card("resources/icons/metadata.svg","Sample metadata","NGDS metadata sidecar example (.json)",
+        ${card("resources/images/metadata.svg","Sample metadata","NGDS metadata sidecar example (.json)",
           `<p>A filled metadata record in the <code>.ngds.json</code> format used by the checker. Use it as a reference for required fields such as title, abstract, custodian, extent, CRS, lineage and quality.</p>`,
           btn("resources/rwanda-geocomply/kigali_control.kigali_control.ngds.json","Download sample metadata (.json)",false,true))}
-        ${card("resources/icons/data.svg","Sample vector data","Sample GeoPackage and GeoJSON",
+        ${card("resources/images/data.svg","Sample vector data","Sample GeoPackage and GeoJSON",
           `<p>Small test datasets for trying the checker. The GeoPackage files can be opened in QGIS or ArcGIS Pro; the GeoJSON can also be used in web tools.</p>`,
           btn("resources/rwanda-geocomply/kigali_control.gpkg","kigali_control.gpkg",false,true)+btn("resources/rwanda-geocomply/parcels_musanze.gpkg","parcels_musanze.gpkg",false,true)+btn("resources/rwanda-geocomply/health_sites.geojson","health_sites.geojson",false,true))}
       </div>
