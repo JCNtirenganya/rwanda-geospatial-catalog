@@ -67,21 +67,35 @@ const fxF64=x=>{const b=new ArrayBuffer(8);new DataView(b).setFloat64(0,x,true);
 const fxWords=n=>Math.ceil(n/2);
 const fxCRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 function fxCrc32(u){let c=0xffffffff;for(let i=0;i<u.length;i++)c=fxCRC[(c^u[i])&255]^(c>>>8);return (c^0xffffffff)>>>0}
+function fxPush(arr, bytes){for(let i=0;i<bytes.length;i++)arr.push(bytes[i])}
 function fxZip(files){
   const enc=new TextEncoder(),local=[],central=[];let offset=0;
   files.forEach(f=>{
     const name=enc.encode(f.name),data=f.data instanceof Uint8Array?f.data:Uint8Array.from(f.data);
     const crc=fxCrc32(data),len=data.length;
-    const lh=[...fxU32(0x04034b50),...fxU16(20),...fxU16(0),...fxU16(0),...fxU16(0),...fxU16(0),
-      ...fxU32(crc),...fxU32(len),...fxU32(len),...fxU16(name.length),...fxU16(0),...Array.from(name)];
-    central.push([...fxU32(0x02014b50),...fxU16(20),...fxU16(20),...fxU16(0),...fxU16(0),...fxU16(0),...fxU16(0),
-      ...fxU32(crc),...fxU32(len),...fxU32(len),...fxU16(name.length),...fxU16(0),...fxU16(0),...fxU16(0),...fxU16(0),
-      ...fxU32(0),...fxU32(offset),...Array.from(name)]);
-    local.push(...lh,...Array.from(data));offset+=lh.length+len;
+    const lh=[];
+    fxPush(lh, fxU32(0x04034b50)); fxPush(lh, fxU16(20)); fxPush(lh, fxU16(0)); fxPush(lh, fxU16(0));
+    fxPush(lh, fxU16(0)); fxPush(lh, fxU16(0)); fxPush(lh, fxU32(crc)); fxPush(lh, fxU32(len)); fxPush(lh, fxU32(len));
+    fxPush(lh, fxU16(name.length)); fxPush(lh, fxU16(0)); fxPush(lh, name);
+    const ch=[];
+    fxPush(ch, fxU32(0x02014b50)); fxPush(ch, fxU16(20)); fxPush(ch, fxU16(20)); fxPush(ch, fxU16(0)); fxPush(ch, fxU16(0));
+    fxPush(ch, fxU16(0)); fxPush(ch, fxU16(0)); fxPush(ch, fxU32(crc)); fxPush(ch, fxU32(len)); fxPush(ch, fxU32(len));
+    fxPush(ch, fxU16(name.length)); fxPush(ch, fxU16(0)); fxPush(ch, fxU16(0)); fxPush(ch, fxU16(0)); fxPush(ch, fxU16(0));
+    fxPush(ch, fxU32(0)); fxPush(ch, fxU32(offset)); fxPush(ch, name);
+    central.push(ch);
+    fxPush(local, lh); fxPush(local, data);
+    offset += lh.length + len;
   });
-  const cd=central.flat(),end=[...fxU32(0x06054b50),...fxU16(0),...fxU16(0),...fxU16(files.length),...fxU16(files.length),
-    ...fxU32(cd.length),...fxU32(offset),...fxU16(0)];
-  return new Uint8Array([...local,...cd,...end]);
+  const end=[];
+  const cdLen = central.reduce((n,a)=>n+a.length,0);
+  fxPush(end, fxU32(0x06054b50)); fxPush(end, fxU16(0)); fxPush(end, fxU16(0)); fxPush(end, fxU16(files.length)); fxPush(end, fxU16(files.length));
+  fxPush(end, fxU32(cdLen)); fxPush(end, fxU32(offset)); fxPush(end, fxU16(0));
+  const out=new Uint8Array(local.length + cdLen + end.length);
+  out.set(local,0);
+  let p=local.length;
+  central.forEach(a=>{out.set(a,p); p+=a.length;});
+  out.set(end,p);
+  return out;
 }
 function fxHeader(type,bbox,lengthWords){
   const b=[...fxB32(9994),...fxB32(0),...fxB32(0),...fxB32(0),...fxB32(0),...fxB32(0),...fxB32(lengthWords),
@@ -118,13 +132,15 @@ function fxDbf(recs){
   out.push(0x1a);return Uint8Array.from(out);
 }
 function fxShapeFiles(type,recs){
-  const enc=new TextEncoder();let all=[],offset=100;const shx=[];
-  recs.forEach((r,i)=>{const c=fxContent(type,r),head=[...fxB32(i+1),...fxB32(fxWords(c.length))];shx.push([offset/2,fxWords(c.length)]);all=[...all,...head,...c];offset+=head.length+c.length});
+  const enc=new TextEncoder();const all=[],shx=[];let offset=100;
+  recs.forEach((r,i)=>{const c=fxContent(type,r),head=[];fxPush(head,fxB32(i+1));fxPush(head,fxB32(fxWords(c.length)));shx.push([offset/2,fxWords(c.length)]);fxPush(all,head);fxPush(all,c);offset+=head.length+c.length});
   const pts=[];recs.forEach(r=>r.parts.forEach(line=>line.forEach(p=>pts.push(p))));
   const bbox=pts.length?[Math.min(...pts.map(p=>p[0])),Math.min(...pts.map(p=>p[1])),Math.max(...pts.map(p=>p[0])),Math.max(...pts.map(p=>p[1]))]:[0,0,0,0];
-  const shp=Uint8Array.from([...fxHeader(type,bbox,offset/2),...all]);
-  const body=shx.flatMap(([o,l])=>[...fxB32(o),...fxB32(l)]);
-  const shxFile=Uint8Array.from([...fxHeader(type,bbox,(100+body.length)/2),...body]);
+  const shpHead=fxHeader(type,bbox,offset/2);
+  const shp=new Uint8Array(shpHead.length+all.length);shp.set(shpHead,0);shp.set(all,shpHead.length);
+  const body=[];shx.forEach(([o,l])=>{fxPush(body,fxB32(o));fxPush(body,fxB32(l));});
+  const shxHead=fxHeader(type,bbox,(100+body.length)/2);
+  const shxFile=new Uint8Array(shxHead.length+body.length);shxFile.set(shxHead,0);shxFile.set(body,shxHead.length);
   const prj=enc.encode('GEOGCS["GCS_WGS_1984",DATUM["D_WGS_1984",SPHEROID["WGS_1984",6378137,298.257223563]],PRIMEM["Greenwich",0],UNIT["Degree",0.017453292519943295]]\n');
   return {shp,shx:shxFile,dbf:fxDbf(recs),prj};
 }
@@ -157,9 +173,10 @@ window.renderDownloads=function(r,features){
   const label=document.createElement("span");label.className="dl-label";label.textContent="Download:";box.appendChild(label);
   const base=fxSlug(r.t);
   const add=(text,fn)=>{const b=document.createElement("button");b.className="btn line";b.textContent=text;b.onclick=fn;box.appendChild(b)};
-  add("GeoJSON",()=>download(base+".geojson",fxGeoJSON(r,F),"application/geo+json"));
-  add("CSV",()=>download(base+".csv",fxCSV(F),"text/csv"));
-  add("KML",()=>download(base+".kml",fxKML(r,F),"application/vnd.google-earth.kml+xml"));
-  add("GPX",()=>download(base+".gpx",fxGPX(r,F),"application/gpx+xml"));
-  add("Shapefile (ZIP)",()=>download(base+"_shapefile.zip",fxShapefile(r,F),"application/zip"));
+  const safe=(name,fn)=>add(name,()=>{try{fn()}catch(e){console.error(e);alert("Download failed: "+((e&&e.message)||e));}});
+  safe("GeoJSON",()=>download(base+".geojson",fxGeoJSON(r,F),"application/geo+json"));
+  safe("CSV",()=>download(base+".csv",fxCSV(F),"text/csv"));
+  safe("KML",()=>download(base+".kml",fxKML(r,F),"application/vnd.google-earth.kml+xml"));
+  safe("GPX",()=>download(base+".gpx",fxGPX(r,F),"application/gpx+xml"));
+  safe("Shapefile (ZIP)",()=>download(base+"_shapefile.zip",fxShapefile(r,F),"application/zip"));
 };

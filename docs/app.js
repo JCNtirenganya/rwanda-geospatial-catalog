@@ -16,7 +16,7 @@ async function api(path,{method="GET",body}={}){
   return j;
 }
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),4000)};
-const download=(n,t,m)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;document.body.appendChild(a);a.click();a.remove()};
+const download=(n,t,m)=>{const u=URL.createObjectURL(new Blob([t],{type:m}));const a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)};
 const load=async()=>{DATA=await api("datasets")};
 const byId=id=>DATA.find(d=>d.i===id);
 const col=r=>THEME_COL[r.h]||THEME_COL.X;
