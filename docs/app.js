@@ -385,7 +385,7 @@ function resourcesPage(){
   </article>`;
   view.innerHTML=`<div class="wrap resources">
     <section class="page-head"><h1>Resources</h1><p>Standards, guides and tools to help you prepare geospatial data and metadata that meet Rwanda's National Geospatial Data Standard (NGDS).</p></section>
-    ${R.map(g=>`<section class="panel res-group"><h2>${esc(g.sec)}</h2>${g.note?`<p class="note">${esc(g.note)}</p>`:""}<div class="res-grid">${g.items.map(card).join("")}</div></section>`).join("")}
+    ${R.map(g=>`<section class="panel res-group"><h2>${esc(g.sec)}</h2>${g.note?`<p class="note">${esc(g.note)}</p>`:""}<div class="grid-cards">${g.items.map(card).join("")}</div></section>`).join("")}
   </div>`;
 }
 
