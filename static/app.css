@@ -17,6 +17,7 @@ a{color:var(--sky)}
 .note{font-size:.85rem;color:var(--mut)}
 .top{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px 20px;background:var(--forest);color:#fff;position:sticky;top:0;z-index:1100}
 .brand{display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none}
+.brand-logo{width:40px;height:40px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.2))}
 .brand b{font:800 1.25rem/1 Bricolage,sans-serif;display:block}.brand small{font-size:.75rem;opacity:.75}
 #nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}
 #nav a{color:#D6EDE5;text-decoration:none;padding:7px 14px;border-radius:99px;font-weight:500}
