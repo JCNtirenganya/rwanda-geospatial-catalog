@@ -358,10 +358,12 @@ async function adminPage(){
 
 /* ---------- resources ---------- */
 function resourcesPage(){
-  const card=(image,eyebrow,title,body,actions)=>`<article class="res-card">
+  const card=(image,eyebrow,title,body,actions,cls="")=>`<article class="res-card ${cls}">
     <div class="res-media"><img src="${image}" alt="${title}" loading="lazy"></div>
     <div class="res-body">
-      <div class="res-main"><p class="eyebrow">${eyebrow}</p><h3>${title}</h3>${body}</div>
+      <p class="eyebrow">${eyebrow}</p>
+      <h3>${title}</h3>
+      ${body}
       <div class="res-actions">${actions}</div>
     </div>
   </article>`;
@@ -371,9 +373,9 @@ function resourcesPage(){
 
     <section class="panel res-group">
       <h2>National standard</h2>
-      ${card("resources/images/standard.svg","Official document","National Geospatial Data Standard (NGDS), Edition 1",
+      ${card("resources/thumbs/ngds-edition-1-cover.jpg","Official document","National Geospatial Data Standard (NGDS), Edition 1",
         `<p>The reference standard published by the National Land Authority (NLA). It defines Rwanda's geodetic framework (TM Rwanda / ITRF2005, EGM2008 heights), required exchange formats (GeoPackage for vector, GeoJSON for web/API, GeoTIFF for raster), data quality rules, metadata requirements, and naming conventions. Use this document when you need the authoritative clause or a definitive requirement.</p><p class="note">Source: NLA / lands.rw. Opens the official PDF.</p>`,
-        btn("https://www.lands.rw/fileadmin/user_upload/LANDS/Publications/Regulations/Guidelines/National_Geospatial_Data_Standard_Edition_1_Final__To_be_published_.pdf","Open standard (PDF)",true,false))}
+        btn("https://www.lands.rw/fileadmin/user_upload/LANDS/Publications/Regulations/Guidelines/National_Geospatial_Data_Standard_Edition_1_Final__To_be_published_.pdf","Open standard (PDF)",true,false),"thumb-doc")}
     </section>
 
     <section class="panel res-group">

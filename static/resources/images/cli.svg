@@ -1,32 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="cli.svg">
-<defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#374151"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
-  <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity=".18"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
-  <filter id="shadow" x="-5%" y="-5%" width="115%" height="130%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".18"/></filter>
-  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".07"/></pattern>
-  
-</defs>
-<rect width="1200" height="720" fill="url(#bg)"/>
-<rect width="1200" height="720" fill="url(#grid)"/>
-<circle cx="980" cy="120" r="260" fill="#fff" fill-opacity=".05"/>
-<circle cx="180" cy="620" r="220" fill="#000" fill-opacity=".06"/>
-
-<g filter="url(#shadow)">
-  <rect x="140" y="100" width="920" height="520" rx="20" fill="#111827"/>
-  <rect x="140" y="100" width="920" height="54" rx="20" fill="#1f2937"/>
-  <rect x="140" y="136" width="920" height="18" fill="#1f2937"/>
-  <circle cx="174" cy="127" r="9" fill="#f87171"/><circle cx="202" cy="127" r="9" fill="#fbbf24"/><circle cx="230" cy="127" r="9" fill="#4ade80"/>
-  <text x="520" y="135" font-family="Arial,sans-serif" font-size="22" fill="#d1d5db">rwanda-geocomply — terminal</text>
-</g>
-<g font-family="Consolas, 'Courier New', monospace" font-size="24">
-  <text x="190" y="220" fill="#86efac">$</text><text x="220" y="220" fill="#f9fafb">python -m rwgeocomply check data/ --purpose official --html report.html</text>
-  <text x="190" y="280" fill="#9ca3af">Scanning 12 datasets...</text>
-  <text x="190" y="330" fill="#86efac">PASS</text><text x="270" y="330" fill="#f9fafb">kigali_control.gpkg  (TM Rwanda, inside Rwanda)</text>
-  <text x="190" y="375" fill="#fbbf24">WARN</text><text x="270" y="375" fill="#f9fafb">health_sites.geojson  (missing lineage metadata)</text>
-  <text x="190" y="420" fill="#f87171">FAIL</text><text x="270" y="420" fill="#f9fafb">parcels.shp  (CRS is Arc 1960 UTM 35S)</text>
-  <text x="190" y="480" fill="#9ca3af">Report written: report.html</text>
-  <text x="190" y="525" fill="#9ca3af">Summary: 9 pass, 2 warnings, 1 error</text>
-  <text x="190" y="575" fill="#86efac">$</text><rect x="220" y="555" width="14" height="28" fill="#86efac" opacity=".8"/>
-</g>
-
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Command line tool">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#374151"/><stop offset="100%" stop-color="#111827"/></linearGradient></defs>
+  <rect width="96" height="96" rx="22" fill="url(#g)"/>
+  <rect x="18" y="24" width="60" height="48" rx="8" fill="#0b1220" stroke="#9ca3af" stroke-width="2"/>
+  <path d="M30 38l10 10-10 10" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M46 58h16" fill="none" stroke="#d1d5db" stroke-width="3" stroke-linecap="round"/>
 </svg>

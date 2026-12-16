@@ -33,14 +33,15 @@ a{color:var(--sky)}
 .dl-label{font-size:.82rem;font-weight:700;color:var(--muted)}
 .resources .panel{margin-bottom:18px}.res-group>h2{margin:0 0 8px;font:800 1.35rem Bricolage,sans-serif;color:var(--forest)}.res-group>p{margin:0 0 14px;max-width:900px}
 .res-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
-.res-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 8px 24px rgba(12,59,46,.06)}
-.res-media{aspect-ratio:16/9;background:#dfe8e3;overflow:hidden}
-.res-media img{width:100%;height:100%;display:block;object-fit:cover}
-.res-body{display:flex;flex-direction:column;gap:14px;padding:20px;flex:1}
-.res-main{flex:1}
-.res-card h3{margin:0 0 8px;font:800 1.25rem Bricolage,sans-serif;color:var(--forest)}.res-card p{margin:0 0 10px;line-height:1.6}
+.res-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 6px 18px rgba(12,59,46,.05)}
+.res-media{background:#eef3f0;border-bottom:1px solid var(--line);padding:14px}
+.res-media img{width:100%;max-width:320px;height:160px;display:block;object-fit:contain;object-position:left center;margin:0}
+.res-card.thumb-doc .res-media{background:#f6f4ef}
+.res-card.thumb-doc .res-media img{max-width:180px;height:220px;object-fit:cover;object-position:top left;border:1px solid var(--line);border-radius:4px;box-shadow:0 4px 12px rgba(12,59,46,.10);background:#fff}
+.res-body{display:flex;flex-direction:column;gap:0;padding:18px;flex:1}
+.res-card h3{margin:0 0 8px;font:800 1.2rem Bricolage,sans-serif;color:var(--forest);line-height:1.25}.res-card p{margin:0 0 10px;line-height:1.6;max-width:68ch}
 .res-card code{background:#f1ede5;border-radius:6px;padding:1px 6px;font-size:.85em}
-.res-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;margin-top:auto}
+.res-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;margin-top:auto;padding-top:6px}
 .eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 6px}
 @media(max-width:700px){.res-list{grid-template-columns:1fr}}
 input,select,textarea{font:inherit;color:var(--ink);background:var(--surf);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;max-width:100%}

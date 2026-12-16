@@ -1,42 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="arcgis.svg">
-<defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b82a8"/><stop offset="100%" stop-color="#1b4f72"/></linearGradient>
-  <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity=".18"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
-  <filter id="shadow" x="-5%" y="-5%" width="115%" height="130%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".18"/></filter>
-  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".07"/></pattern>
-  
-</defs>
-<rect width="1200" height="720" fill="url(#bg)"/>
-<rect width="1200" height="720" fill="url(#grid)"/>
-<circle cx="980" cy="120" r="260" fill="#fff" fill-opacity=".05"/>
-<circle cx="180" cy="620" r="220" fill="#000" fill-opacity=".06"/>
-
-<g filter="url(#shadow)">
-  <rect x="120" y="110" width="960" height="500" rx="20" fill="#f5f8fb"/>
-  <rect x="120" y="110" width="960" height="56" rx="20" fill="#1f5f99"/>
-  <rect x="120" y="146" width="960" height="20" fill="#1f5f99"/>
-  <circle cx="154" cy="138" r="9" fill="#f87171"/><circle cx="182" cy="138" r="9" fill="#fbbf24"/><circle cx="210" cy="138" r="9" fill="#4ade80"/>
-  <text x="470" y="147" font-family="Arial,sans-serif" font-size="24" fill="#fff" font-weight="700">ArcGIS Pro — Rwanda GeoComply</text>
-  <rect x="120" y="166" width="280" height="444" fill="#eaf1f8"/>
-  <text x="150" y="210" font-family="Arial,sans-serif" font-size="20" fill="#1e3a5f" font-weight="700">Catalog</text>
-  <text x="150" y="250" font-family="Arial,sans-serif" font-size="18" fill="#374151">▸ Maps</text>
-  <text x="150" y="285" font-family="Arial,sans-serif" font-size="18" fill="#374151">▾ Toolboxes</text>
-  <text x="175" y="320" font-family="Arial,sans-serif" font-size="18" fill="#1f5f99" font-weight="700">▾ RwandaGeoComply.pyt</text>
-  <text x="200" y="352" font-family="Arial,sans-serif" font-size="17" fill="#374151">• Check NGDS Compliance</text>
-  <text x="200" y="382" font-family="Arial,sans-serif" font-size="17" fill="#374151">• Create / Edit Metadata</text>
-  <text x="200" y="412" font-family="Arial,sans-serif" font-size="17" fill="#374151">• Export ISO 19139</text>
-  <rect x="400" y="166" width="680" height="444" fill="#d9e8f5"/>
-  <path d="M470 560 L620 260 L760 420 L900 220 L1010 300" fill="none" stroke="#7aa7cc" stroke-width="2"/>
-  <path d="M500 260 L700 230 L930 290 L980 500 L760 560 L560 520 Z" fill="#9bc4e8" fill-opacity=".45" stroke="#2c7fb8" stroke-width="3"/>
-  <path d="M560 340 L700 320 L800 400 L720 500 L600 470 Z" fill="#2c7fb8" fill-opacity=".20" stroke="#1f5f99" stroke-width="3"/>
-  <g transform="translate(700,220)">
-    <rect x="0" y="0" width="340" height="210" rx="16" fill="#fff"/>
-    <text x="24" y="40" font-family="Arial,sans-serif" font-size="22" fill="#1e3a5f" font-weight="700">Check NGDS Compliance</text>
-    <text x="24" y="78" font-family="Arial,sans-serif" font-size="17" fill="#374151">Input: parcels_musanze.gpkg</text>
-    <text x="24" y="108" font-family="Arial,sans-serif" font-size="17" fill="#374151">Purpose: Official / exchange</text>
-    <text x="24" y="138" font-family="Arial,sans-serif" font-size="17" fill="#374151">Output: report.html</text>
-    <rect x="24" y="158" width="120" height="36" rx="10" fill="#1f5f99"/><text x="62" y="182" font-family="Arial,sans-serif" font-size="18" fill="#fff" font-weight="700">Run</text>
-  </g>
-</g>
-
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="ArcGIS Pro toolbox">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2c7fb8"/><stop offset="100%" stop-color="#1a4f7a"/></linearGradient></defs>
+  <rect width="96" height="96" rx="22" fill="url(#g)"/>
+  <path d="M48 18l24 10v16c0 16-10 27-24 34-14-7-24-18-24-34V28z" fill="#fff" fill-opacity=".95"/>
+  <path d="M48 28l14 6v10c0 10-6 17-14 22-8-5-14-12-14-22V34z" fill="#2c7fb8" fill-opacity=".18" stroke="#1a4f7a" stroke-width="2"/>
+  <path d="M48 38v18M39 47h18" stroke="#1a4f7a" stroke-width="2.8" stroke-linecap="round"/>
 </svg>

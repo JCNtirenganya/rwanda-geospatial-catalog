@@ -1,44 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="qgis.svg">
-<defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7fbf4a"/><stop offset="100%" stop-color="#3f7d2a"/></linearGradient>
-  <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity=".18"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></linearGradient>
-  <filter id="shadow" x="-5%" y="-5%" width="115%" height="130%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".18"/></filter>
-  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#fff" stroke-opacity=".07"/></pattern>
-  
-</defs>
-<rect width="1200" height="720" fill="url(#bg)"/>
-<rect width="1200" height="720" fill="url(#grid)"/>
-<circle cx="980" cy="120" r="260" fill="#fff" fill-opacity=".05"/>
-<circle cx="180" cy="620" r="220" fill="#000" fill-opacity=".06"/>
-
-<g filter="url(#shadow)">
-  <rect x="120" y="110" width="960" height="500" rx="20" fill="#f7faf7"/>
-  <rect x="120" y="110" width="960" height="56" rx="20" fill="#589632"/>
-  <rect x="120" y="146" width="960" height="20" fill="#589632"/>
-  <circle cx="154" cy="138" r="9" fill="#f87171"/><circle cx="182" cy="138" r="9" fill="#fbbf24"/><circle cx="210" cy="138" r="9" fill="#4ade80"/>
-  <text x="500" y="147" font-family="Arial,sans-serif" font-size="24" fill="#fff" font-weight="700">QGIS — Rwanda GeoComply</text>
-  <rect x="120" y="166" width="220" height="444" fill="#eef5ea"/>
-  <text x="150" y="210" font-family="Arial,sans-serif" font-size="20" fill="#365314" font-weight="700">Layers</text>
-  <rect x="150" y="235" width="16" height="16" rx="3" fill="#93c83e"/><text x="176" y="249" font-family="Arial,sans-serif" font-size="18" fill="#374151">districts</text>
-  <rect x="150" y="270" width="16" height="16" rx="3" fill="#60a5fa"/><text x="176" y="284" font-family="Arial,sans-serif" font-size="18" fill="#374151">roads</text>
-  <rect x="150" y="305" width="16" height="16" rx="3" fill="#f59e0b"/><text x="176" y="319" font-family="Arial,sans-serif" font-size="18" fill="#374151">health_sites</text>
-  <rect x="150" y="355" width="160" height="1" fill="#cbd5c0"/>
-  <text x="150" y="390" font-family="Arial,sans-serif" font-size="20" fill="#365314" font-weight="700">GeoComply</text>
-  <rect x="150" y="410" width="160" height="42" rx="10" fill="#589632"/><text x="170" y="437" font-family="Arial,sans-serif" font-size="17" fill="#fff" font-weight="700">Check compliance</text>
-  <rect x="150" y="462" width="160" height="42" rx="10" fill="#fff" stroke="#589632"/><text x="175" y="489" font-family="Arial,sans-serif" font-size="17" fill="#365314">Edit metadata</text>
-  <rect x="340" y="166" width="740" height="444" fill="#dbece5"/>
-  <path d="M430 240 L620 210 L860 260 L980 230 L980 520 L760 560 L560 520 L420 560 Z" fill="#b7d7c9" stroke="#7aa98f" stroke-width="2"/>
-  <path d="M520 300 L700 280 L760 360 L700 470 L560 500 L470 420 Z" fill="#93c83e" fill-opacity=".35" stroke="#589632" stroke-width="3"/>
-  <path d="M430 520 L620 350 L980 420" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="700" cy="360" r="10" fill="#ef4444"/><circle cx="700" cy="360" r="22" fill="none" stroke="#ef4444" stroke-width="3"/>
-  <circle cx="610" cy="430" r="8" fill="#2563eb"/><circle cx="790" cy="320" r="8" fill="#2563eb"/>
-  <g transform="translate(760,430)">
-    <rect x="0" y="0" width="280" height="150" rx="14" fill="#fff" filter="url(#shadow)"/>
-    <text x="20" y="35" font-family="Arial,sans-serif" font-size="20" fill="#166534" font-weight="700">NGDS checks</text>
-    <text x="20" y="68" font-family="Arial,sans-serif" font-size="18" fill="#374151">✔ CRS: TM Rwanda</text>
-    <text x="20" y="96" font-family="Arial,sans-serif" font-size="18" fill="#374151">✔ Inside Rwanda extent</text>
-    <text x="20" y="124" font-family="Arial,sans-serif" font-size="18" fill="#b45309">⚠ Metadata: 2 warnings</text>
-  </g>
-</g>
-
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="QGIS plugin">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#93c83e"/><stop offset="100%" stop-color="#589632"/></linearGradient></defs>
+  <rect width="96" height="96" rx="22" fill="url(#g)"/>
+  <path d="M49 20c-15 0-27 12-27 27s12 27 27 27c5 0 10-1 14-4l9 9 6-6-9-9c3-5 5-10 5-17 0-15-11-27-25-27z" fill="#fff" fill-opacity=".95"/>
+  <path d="M49 30c9 0 16 7 16 16 0 3-1 6-2 9l-10-10h-9v9l10 10c-2 1-4 1-5 1-10 0-17-8-17-18s8-17 17-17z" fill="#589632"/>
 </svg>
