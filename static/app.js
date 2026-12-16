@@ -71,7 +71,7 @@ function hills(canvas){
 /* ---------- shell and router ---------- */
 function shell(){
   const at=location.hash.split("/")[1]||"";
-  const L=[["","Discover"],["map","Map viewer"],["register","Register data"],["overview","Overview"]];
+  const L=[["","Discover"],["map","Map viewer"],["register","Register data"],["resources","Resources"],["overview","Overview"]];
   if(ME&&ME.role==="admin")L.push(["admin","Accounts"]);
   $("#nav").innerHTML=L.map(([k,n])=>`<a href="#/${k}" ${k===at?'aria-current="page"':""}>${n}</a>`).join("");
   $("#who").innerHTML=ME?`<span class="me"><b>${esc(ME.name)}</b><small>${esc(ME.institution)}${ME.role==="admin"?", administrator":""}</small></span><button class="btn ghost" id="out">Sign out</button>`:'<a class="btn sun" href="#/signin">Sign in</a>';
@@ -86,7 +86,7 @@ async function route(){
     if(run!==RUN)return;
     shell();document.body.dataset.page=a||"home";
     if(a==="map")mapPage();else if(a==="d")detailPage(b);else if(a==="register")formPage(null);else if(a==="edit")formPage(b);
-    else if(a==="overview")overviewPage();else if(a==="signin")signinPage();else if(a==="admin")adminPage();else homePage();
+    else if(a==="resources")resourcesPage();else if(a==="overview")overviewPage();else if(a==="signin")signinPage();else if(a==="admin")adminPage();else homePage();
   }catch(e){view.innerHTML=`<div class="wrap empty"><h1>Something did not load</h1><p>${esc(e.message)}</p></div>`}
   scrollTo(0,0);
 }
@@ -134,7 +134,6 @@ function homePage(){
       <span class="count" id="count"></span>
       <span class="seg2" role="group" aria-label="View"><button data-mode="cards">Cards</button><button data-mode="table">Table</button></span></div>
     <div id="results"></div>
-    <p class="note">For the original geodata.rw layers, theme and custodian are proposals until confirmed, and geometry type is inferred from the layer name.</p>
   </div>`;
   HERO=hills(view.querySelector("canvas"));
   $("#fs").value=state.sort;
@@ -211,7 +210,7 @@ function recordTable(r){
   const G_=[["What it is",[["Title",r.t,1],["Abstract",e.abs,1],["Purpose",e.pur,1],["NGDS theme",r.h!=="X"?TN(r.h):"",1],["Keywords",e.kw,1],["Geometry",GEOMS[r.g],1]]],
     ["Who and where",[["Custodian",cust(r)?custText(r):"",1],["Contact information",e.off,1],["Geographic extent (W,S,E,N)",e.ext,1],["Stored CRS",e.crs,1],["Service CRS",e.scrs],["Transformations",e.tf],["Language",e.lang,1],["Revision date",e.dt,1],["Update cycle",e.upd?UPD[e.upd][0]:"",1]]],
     ["Quality and use",[["Lineage",e.lin,1],["Accuracy statement",e.pa],["Quality scores",QE.filter(([k])=>e[k]!==undefined&&e[k]!=="").map(([k,n])=>n+" "+e[k]).join("; ")],["Known limitations",e.lim],["Usage constraints",e.acc,1]]],
-    ["Access",[["Service address",r.url],["OGC services",e.ogc],["Quality report",e.qr],["Data Product Specification",e.dps],["Record identifier",r.i,1],["Standard file name",std(r)]]]];
+    ["Access",[["OGC services",e.ogc],["Quality report",e.qr],["Data Product Specification",e.dps],["Record identifier",r.i,1],["Standard file name",std(r)]]]];
   return G_.map(([h,R])=>`<h3>${h}</h3><dl class="kv">${R.map(([k,v,m])=>`<dt>${k}</dt><dd>${v?link(String(v)):`<span class="${m?"miss":"note"}">${m?"Missing":"Not recorded"}</span>`}</dd>`).join("")}</dl>`).join("");
 }
 function checkList(r){
@@ -224,14 +223,13 @@ function detailPage(id){
   view.innerHTML=`<section class="band" style="--t:${col(r)}"><div class="wrap"><div><p><a href="#/">All datasets</a></p><h1>${esc(r.t)}</h1><p>${esc(themeName(r.h))}. ${GEOMS[r.g]} data. ${esc(custText(r))}.</p></div>
     <div class="row">${ring(pct(r))}<button class="btn sun" id="tomap">Open in map viewer</button>${r.canEdit?`<a class="btn ghost" href="#/edit/${r.i}">Edit record</a>`:""}${r.canDelete?'<button class="btn ghost" id="del">Delete</button>':""}</div></div></section>
   <div class="wrap split"><section class="panel"><div class="tabs" role="tablist"><button role="tab" data-t="meta">Metadata</button><button role="tab" data-t="ngds">NGDS checks (${okn(r)} of ${NC})</button><button role="tab" data-t="xml">ISO 19115 XML</button></div><div id="tab"></div></section>
-    <aside class="sticky"><div id="mini" class="map"></div><p class="note" id="mm" role="status"></p><div class="row" id="acts">${r.url?`<button class="btn line" id="copy">Copy service address</button>`:""}</div></aside></div>`;
+    <aside class="sticky"><div id="mini" class="map"></div><p class="note" id="mm" role="status"></p><div class="dlbox" id="acts"></div></aside></div>`;
   const tab=n=>{view.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===n));const T=$("#tab");
     if(n==="meta")T.innerHTML=recordTable(r);else if(n==="ngds")T.innerHTML=checkList(r);
     else{T.innerHTML='<div class="row"><button class="btn" id="dx">Download XML</button><button class="btn line" id="cx">Copy XML</button></div><textarea id="xo" readonly aria-label="ISO 19115 XML"></textarea>';$("#xo").value=xml(r);
       $("#dx").onclick=()=>download(std(r)+".xml",xml(r),"application/xml");$("#cx").onclick=async()=>{try{await navigator.clipboard.writeText(xml(r));toast("XML copied")}catch(e){$("#xo").select()}}}};
   view.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>tab(b.dataset.t));tab("meta");
   $("#tomap").onclick=()=>{addToMap(r.i);location.hash="#/map"};
-  const c=$("#copy");if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText(r.url);toast("Service address copied")}catch(e){toast("Copying is blocked here. Select the address in the metadata table.")}};
   const d=$("#del");if(d)d.onclick=async()=>{if(!confirm(`Delete "${r.t}" from the register? This cannot be undone.`))return;try{await api("datasets/"+r.i,{method:"DELETE"});state.onMap.delete(r.i);await load();toast("Record deleted");location.hash="#/"}catch(e){toast(e.message)}};
   MAP=makeMap("mini");const run=RUN,M=$("#mm"),box=extentLayer(rec(r).ext,"#FAD201");
   if(box){box.addTo(MAP);fit(MAP,box)}
@@ -239,7 +237,7 @@ function detailPage(id){
   M.textContent="Loading features from the service…";
   api(`datasets/${r.i}/features`).then(j=>{if(run!==RUN)return;const g=featureLayer(j.features,"#FAD201").addTo(MAP);if(j.features.length)fit(MAP,g);
     M.textContent=`${j.features.length} features shown${j.truncated?" (the service has more)":""}. Select one to see its attributes.`;
-    const b=document.createElement("button");b.className="btn line";b.textContent="Download GeoJSON";b.onclick=()=>download(std(r)+".geojson",JSON.stringify({type:"FeatureCollection",features:j.features}),"application/geo+json");$("#acts").append(b)})
+    renderDownloads(r,j.features)})
   .catch(e=>{if(run===RUN)M.textContent="Preview unavailable. "+e.message});
 }
 
@@ -356,6 +354,90 @@ async function adminPage(){
   const run=RUN,U=await api("users");if(run!==RUN)return;
   view.innerHTML=`<div class="wrap"><header class="ph"><h1>Accounts</h1><p>Approve requests and choose who administers the catalog.</p></header><div class="tbl"><table><thead><tr><th>Name</th><th>Email</th><th>Institution</th><th>Status</th><th>Role</th><th>Actions</th></tr></thead><tbody>${U.map(u=>`<tr data-id="${u.id}" data-status="${u.status}" data-role="${u.role}"><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.institution)}</td><td><span class="pill ${u.status}">${u.status}</span></td><td>${u.role}</td><td>${u.id===ME.id?'<span class="note">Your account</span>':`${u.status!=="active"?'<button class="btn small" data-s="active">Approve</button>':'<button class="btn line small" data-s="disabled">Disable</button>'} <button class="link" data-r="${u.role==="admin"?"contributor":"admin"}">${u.role==="admin"?"Remove admin":"Make admin"}</button>`}</td></tr>`).join("")}</tbody></table></div></div>`;
   view.querySelector("tbody").onclick=async e=>{const b=e.target.closest("button");if(!b)return;const t=b.closest("tr").dataset;try{await api("users/"+t.id,{method:"PUT",body:{status:b.dataset.s||t.status,role:b.dataset.r||t.role}});adminPage()}catch(x){toast(x.message)}};
+}
+
+/* ---------- resources ---------- */
+function resourcesPage(){
+  view.innerHTML=`<div class="wrap resources">
+    <section class="page-head"><h1>Resources</h1><p>Standards, guides and tools to help you prepare geospatial data and metadata that meet Rwanda's National Geospatial Data Standard (NGDS).</p></section>
+
+    <section class="panel res-group">
+      <h2>National standard</h2>
+      <article class="res-card">
+        <div>
+          <p class="eyebrow">Official document</p>
+          <h3>National Geospatial Data Standard (NGDS), Edition 1</h3>
+          <p>The reference standard published by the National Land Authority (NLA). It defines Rwanda's geodetic framework (TM Rwanda / ITRF2005, EGM2008 heights), required exchange formats (GeoPackage for vector, GeoJSON for web/API, GeoTIFF for raster), data quality rules, metadata requirements, and naming conventions. Use this document when you need the authoritative clause or a definitive requirement.</p>
+          <p class="note">Source: NLA / lands.rw. Opens the official PDF.</p>
+        </div>
+        <div class="res-actions">
+          <a class="btn" href="https://www.lands.rw/fileadmin/user_upload/LANDS/Publications/Regulations/Guidelines/National_Geospatial_Data_Standard_Edition_1_Final__To_be_published_.pdf" target="_blank" rel="noopener">Open standard (PDF)</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel res-group">
+      <h2>Compliance checker (Rwanda GeoComply)</h2>
+      <p class="note">Rwanda GeoComply checks a dataset against key NGDS requirements: TM Rwanda CRS (by parameters), location inside Rwanda, exchange format, naming/IDs, geometry validity, vertical reference, imagery resolution, and mandatory metadata. It produces an HTML/JSON report and can create an NGDS metadata sidecar plus ISO 19139 XML. The same rule engine is used by the QGIS plugin, ArcGIS Pro toolbox and command line.</p>
+      <div class="res-list">
+        <article class="res-card">
+          <div>
+            <p class="eyebrow">QGIS 3.16+</p>
+            <h3>QGIS plugin</h3>
+            <p>Install in QGIS to check the active layer or a folder of layers. Includes a metadata editor that fills CRS/extent automatically and saves <code>.ngds.json</code> and ISO 19139 XML next to your data. Install via <em>Plugins &gt; Manage and Install Plugins &gt; Install from ZIP</em>.</p>
+          </div>
+          <div class="res-actions"><a class="btn line" href="resources/rwanda-geocomply/rwanda_geocomply_0.1.0_qgis.zip" download>Download QGIS plugin (.zip)</a></div>
+        </article>
+        <article class="res-card">
+          <div>
+            <p class="eyebrow">ArcGIS Pro 2.9 / 3.x</p>
+            <h3>ArcGIS Pro toolbox</h3>
+            <p>Python toolbox for ArcGIS Pro. Unzip it, then in the Catalog pane choose <em>Toolboxes &gt; Add Toolbox</em> and select <code>RwandaGeoComply.pyt</code>. Run <em>Check NGDS Compliance</em> on a folder, geodatabase or GeoTIFF, or use <em>Create / Edit NGDS Metadata</em> to produce the metadata sidecar and ISO 19139 XML.</p>
+          </div>
+          <div class="res-actions"><a class="btn line" href="resources/rwanda-geocomply/RwandaGeoComply_ArcGISPro_0.1.0.zip" download>Download ArcGIS Pro toolbox (.zip)</a></div>
+        </article>
+        <article class="res-card">
+          <div>
+            <p class="eyebrow">Python 3.7+ (no GIS required)</p>
+            <h3>Command-line checker</h3>
+            <p>Run compliance checks in any Python 3.7+ environment, including automated QA pipelines. Example: <code>python -m rwgeocomply check data/ --purpose official --html report.html --json report.json</code>. Also supports <code>init</code> (create metadata sidecar), <code>export</code> (ISO 19139 XML) and <code>crs</code> (check a CRS definition).</p>
+          </div>
+          <div class="res-actions"><a class="btn line" href="resources/rwanda-geocomply/rwanda_geocomply_0.1.0_cli.zip" download>Download CLI package (.zip)</a></div>
+        </article>
+        <article class="res-card">
+          <div>
+            <p class="eyebrow">Developers / reviewers</p>
+            <h3>Source code</h3>
+            <p>Full source for the shared <code>rwgeocomply</code> rule engine, QGIS plugin, ArcGIS toolbox, tests and demo data. Useful for reviewing rules, adapting the profile, or packaging internally. The rules are defined in <code>rwgeocomply/profiles/ngds_ed1.json</code>.</p>
+          </div>
+          <div class="res-actions"><a class="btn line" href="resources/rwanda-geocomply/rwanda_geocomply_0.1.0_source.zip" download>Download source (.zip)</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel res-group">
+      <h2>Sample files</h2>
+      <p class="note">Small example files you can use to test the checker or see the expected metadata format. They are for learning and testing, not for official use.</p>
+      <div class="res-list">
+        <article class="res-card">
+          <div><p class="eyebrow">Sample report</p><h3>NGDS compliance report example</h3><p>An example HTML report produced by Rwanda GeoComply. It shows how findings are presented, including the clause, severity and suggested fix.</p></div>
+          <div class="res-actions"><a class="btn line" href="resources/rwanda-geocomply/NGDS_sample_report.html" target="_blank" rel="noopener">Open sample report</a></div>
+        </article>
+        <article class="res-card">
+          <div><p class="eyebrow">Sample metadata</p><h3>NGDS metadata sidecar example (.json)</h3><p>A filled metadata record in the <code>.ngds.json</code> format used by the checker. Use it as a reference for required fields such as title, abstract, custodian, extent, CRS, lineage and quality.</p></div>
+          <div class="res-actions"><a class="btn line" href="resources/rwanda-geocomply/kigali_control.kigali_control.ngds.json" download>Download sample metadata (.json)</a></div>
+        </article>
+        <article class="res-card">
+          <div><p class="eyebrow">Sample vector data</p><h3>Sample GeoPackage and GeoJSON</h3><p>Small test datasets for trying the checker. The GeoPackage files can be opened in QGIS or ArcGIS Pro; the GeoJSON can also be used in web tools.</p></div>
+          <div class="res-actions">
+            <a class="btn line" href="resources/rwanda-geocomply/kigali_control.gpkg" download>kigali_control.gpkg</a>
+            <a class="btn line" href="resources/rwanda-geocomply/parcels_musanze.gpkg" download>parcels_musanze.gpkg</a>
+            <a class="btn line" href="resources/rwanda-geocomply/health_sites.geojson" download>health_sites.geojson</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>`;
 }
 
 /* ---------- overview ---------- */

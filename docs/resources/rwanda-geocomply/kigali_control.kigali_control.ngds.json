@@ -1,0 +1,48 @@
+{
+  "title": "Kigali survey control points",
+  "abstract": "Survey control points observed by GNSS in Kigali for a cadastral update project, 2026.",
+  "purpose": "Control for cadastral boundary surveys.",
+  "theme": "geodetic_reference_frame",
+  "keywords_thematic": [
+    "control points",
+    "GNSS"
+  ],
+  "keywords_spatial": [
+    "Rwanda",
+    "Kigali"
+  ],
+  "keywords_temporal": [
+    "2026"
+  ],
+  "language": "eng",
+  "date_creation": "2026-11-20",
+  "custodian_org": "Sanokip CBC",
+  "contact_name": "GIS Manager",
+  "contact_email": "gis@example.rw",
+  "contact_phone": "+250 700 000 000",
+  "data_steward": "Data steward",
+  "transformations_applied": "None - observed directly in TM Rwanda via Rwanda GeoNet RTK",
+  "spatial_resolution": "1:1000",
+  "data_origin": "Field GNSS observations",
+  "acquisition_method": "gnss",
+  "acquisition_date": "2026-11-10/2026-11-14",
+  "cors_referenced": "yes",
+  "lineage": "RTK observations referenced to Rwanda GeoNet; post-processed; QC against two NLA control points.",
+  "raw_data_archive": "Server /archive/2026/kigali_raw",
+  "horizontal_rmse_m": 0.02,
+  "vertical_rmse_m": 0.03,
+  "vertical_datum": "Orthometric heights, EGM2008 (original NGA version)",
+  "completeness": "All planned points observed.",
+  "intended_use": "Cadastral surveying control in Kigali.",
+  "achieved_quality": "Horizontal RMSE 2 cm, vertical RMSE 3 cm against independent check points.",
+  "known_limitations": "Points in dense vegetation have reduced precision.",
+  "qa_reviewer": "Independent reviewer, Sanokip QA unit",
+  "quality_report": "kigali_control_quality_report.pdf",
+  "dps_reference": "DPS-KGL-CTRL-01 (ISO 19131)",
+  "usage_constraints": "Government use; attribution required.",
+  "access_classification": "open",
+  "update_frequency": "asNeeded",
+  "edit_log": "edit_log.csv",
+  "application_level": "engineering",
+  "_metadata_date": "2026-12-08"
+}
