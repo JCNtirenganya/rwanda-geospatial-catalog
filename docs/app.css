@@ -49,8 +49,9 @@ input[type=range],input[type=checkbox]{padding:0;accent-color:var(--leaf)}
 .hero .wrap>*{pointer-events:auto}
 .hero h1{font-size:clamp(1.9rem,5.4vw,4.1rem);max-width:none;line-height:1.08;text-shadow:0 2px 24px #082A21}
 .hero-line{display:block}
-.hero p{max-width:56ch;font-size:clamp(1rem,2.4vw,1.15rem);color:#DCF0E9;text-shadow:0 1px 8px #082A21}
-@media (max-width:700px){.hero h1{font-size:clamp(1.7rem,8.6vw,3rem)}.hero p{max-width:none}}
+.hero p{max-width:none;font-size:clamp(.88rem,2.2vw,1.15rem);color:#DCF0E9;text-shadow:0 1px 8px #082A21;white-space:nowrap}
+@media (max-width:700px){.hero h1{font-size:clamp(1.7rem,8.6vw,3rem)}}
+@media (max-width:420px){.hero p{white-space:normal}}
 .search{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 .search input{flex:1 1 300px;max-width:480px;border-radius:99px;border:0;padding:13px 22px;background:#fff;color:#0F2A25}
 .search .btn{padding:12px 22px}
