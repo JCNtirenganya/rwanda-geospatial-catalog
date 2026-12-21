@@ -120,7 +120,7 @@ function homePage(){
   const custs=[...new Set(DATA.map(cust).filter(Boolean))].sort();
   view.innerHTML=`<section class="hero"><canvas></canvas><div class="wrap">
     <h1>Rwanda's geospatial data<br>In One Place</h1>
-    <p>Authoritative geospatial data you can trust—find the right data for your task, or register your own in the National Geospatial Data Catalog.</p>
+    <p>Authoritative Geospatial Data for your task.</p>
     <div class="search"><input id="q" type="search" placeholder="Try roads, wetland, health or NLA" value="${esc(state.q)}" aria-label="Search datasets"><a class="btn sun" href="#/map">Open the map</a><a class="btn ghost" href="#/register">Register data</a></div>
     <dl class="stats"><div><dt>Datasets</dt><dd>${DATA.length}</dd></div><div><dt>Themes with data</dt><dd>${Object.keys(counts).filter(k=>k!=="X").length}<small> of 14</small></dd></div><div><dt>With a live service</dt><dd>${DATA.filter(r=>r.url).length}</dd></div></dl>
   </div></section>
