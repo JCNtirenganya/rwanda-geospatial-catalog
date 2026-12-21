@@ -1,6 +1,10 @@
 "use strict";
 let ME=null,CSRF=null,DATA=[],MAP=null,TICK=null,RUN=0,HERO=null;
+const THEME_KEY="rwanda-catalog-theme";
 const view=$("#view");
+function getTheme(){try{const t=localStorage.getItem(THEME_KEY);if(t==="dark"||t==="light")return t}catch(e){}return window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}
+function applyTheme(t){document.documentElement.dataset.theme=t;const b=$("#theme-toggle");if(!b)return;const dark=t==="dark";b.textContent=dark?"Light mode":"Dark mode";b.setAttribute("aria-pressed",String(dark));b.setAttribute("aria-label",dark?"Switch to light mode":"Switch to dark mode");b.title=b.getAttribute("aria-label")}
+function initTheme(){applyTheme(getTheme());const b=$("#theme-toggle");if(b)b.onclick=()=>{const next=(document.documentElement.dataset.theme==="dark")?"light":"dark";try{localStorage.setItem(THEME_KEY,next)}catch(e){}applyTheme(next)}}
 const state={q:"",theme:"",cust:"",geom:"",mode:"cards",sort:"n",onMap:new Map()};
 const THEME_COL={1:"#5B5FC7",2:"#8A6D3B",3:"#3D7EA6",4:"#C2417A",5:"#0081C6",6:"#D9730D",7:"#7A4FB5",8:"#C8472F",9:"#2F8F4E",10:"#8B8B1F",11:"#9C5B34",12:"#6B7280",13:"#0E8C86",14:"#1F7A4D",X:"#64748B"};
 const GEOMS={P:"Point",L:"Line",A:"Polygon"};
@@ -409,4 +413,4 @@ function overviewPage(){
 }
 
 addEventListener("hashchange",route);
-(async()=>{try{const j=await api("me");ME=j.user;CSRF=j.csrf}catch(e){}route()})();
+(async()=>{initTheme();try{const j=await api("me");ME=j.user;CSRF=j.csrf}catch(e){}route()})();

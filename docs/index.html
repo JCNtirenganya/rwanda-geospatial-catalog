@@ -6,6 +6,7 @@
 <title>Rwanda Geospatial Catalog</title>
 <link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="app.css">
+<script>(function(){try{var t=localStorage.getItem('rwanda-catalog-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -15,7 +16,10 @@
     <span><b>Rwanda Geospatial Catalog</b></span>
   </a>
   <nav id="nav" aria-label="Main"></nav>
-  <div id="who" class="who"></div>
+  <div class="top-actions">
+    <button id="theme-toggle" class="btn ghost small theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode">Dark mode</button>
+    <div id="who" class="who"></div>
+  </div>
 </header>
 <main id="view" tabindex="-1"></main>
 <div id="toast" role="status" aria-live="polite"></div>
