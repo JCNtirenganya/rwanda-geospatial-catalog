@@ -47,9 +47,10 @@ input[type=range],input[type=checkbox]{padding:0;accent-color:var(--leaf)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%}
 .hero .wrap{position:relative;padding-top:56px;padding-bottom:40px;pointer-events:none}
 .hero .wrap>*{pointer-events:auto}
-.hero h1{font-size:clamp(2rem,5.6vw,4.1rem);max-width:none;line-height:1.05;text-shadow:0 2px 24px #082A21;overflow-wrap:normal}
-@media (max-width:700px){.hero h1{font-size:clamp(1.85rem,8.8vw,3.1rem);line-height:1.08}.hero h1 br{display:none}}
-.hero p{max-width:56ch;font-size:1.1rem;color:#DCF0E9;text-shadow:0 1px 8px #082A21}
+.hero h1{font-size:clamp(1.9rem,5.4vw,4.1rem);max-width:none;line-height:1.08;text-shadow:0 2px 24px #082A21}
+.hero-line{display:block}
+.hero p{max-width:56ch;font-size:clamp(1rem,2.4vw,1.15rem);color:#DCF0E9;text-shadow:0 1px 8px #082A21}
+@media (max-width:700px){.hero h1{font-size:clamp(1.7rem,8.6vw,3rem)}.hero p{max-width:none}}
 .search{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 .search input{flex:1 1 300px;max-width:480px;border-radius:99px;border:0;padding:13px 22px;background:#fff;color:#0F2A25}
 .search .btn{padding:12px 22px}
